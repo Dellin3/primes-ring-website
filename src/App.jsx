@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import OrbitShell from './orbit/OrbitShell.jsx'
 import Home from './orbit/Home.jsx'
 import Feedback from './orbit/Feedback.jsx'
@@ -11,6 +11,19 @@ const Planet = lazy(() => import('./orbit/Planet.jsx'))
 const Rings = lazy(() => import('./orbit/Rings.jsx'))
 const Moons = lazy(() => import('./orbit/Moons.jsx'))
 const Missions = lazy(() => import('./orbit/Missions.jsx'))
+
+function RouteScroll() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) {
+      target.scrollIntoView({ block: 'start' })
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [pathname, hash])
+  return null
+}
 
 export default function App({ pages }) {
   const ExplorerPage = pages?.Explorer || Explorer
@@ -37,5 +50,5 @@ export default function App({ pages }) {
     {['viewer', 'data-hub'].map(path => <Route key={path} path={path} element={<Navigate to="/data" replace />} />)}
     <Route path="progress" element={<Navigate to="/explorations" replace />} />
     <Route path="*" element={<div className="not-found glass-panel"><PageMeta title="Page not found" path="/404" noindex /><p className="eyebrow">Outside our orbit</p><h1>Let’s find your way back.</h1><p>This page doesn’t exist. Your saved observations are still in your notebook.</p><a className="button button-primary" href="/">Return to Saturn →</a></div>} />
-  </Routes></Suspense></OrbitShell>
+  </Routes><RouteScroll /></Suspense></OrbitShell>
 }

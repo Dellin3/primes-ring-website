@@ -39,9 +39,8 @@ export default function OrbitShell({ children }) {
   const theme = location.pathname === '/' ? '' : inRings || /^\/rings(\/|$)/.test(location.pathname) ? ' theme-rings' : ' theme-deep'
   function setAbout(value) {
     if (value) params.set('about', 'research'); else params.delete('about')
-    navigate({ pathname: location.pathname, search: params.toString() }, { replace: true, preventScrollReset: true })
+    navigate({ pathname: location.pathname, search: params.toString(), hash: location.hash }, { replace: true, preventScrollReset: true })
   }
-  useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)').matches) return
     let frame = 0
